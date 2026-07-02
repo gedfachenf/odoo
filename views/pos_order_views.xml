@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Backend FORM view: add Customer Reference.
+         Two <field> nodes are used so the value is always *visible*,
+         but only editable by users in the "POS Manager Advanced" group.
+         The "!group" syntax hides that node for members of the group,
+         and vice versa, so only one of the two ever renders. -->
+    <record id="view_pos_pos_form_customer_reference" model="ir.ui.view">
+        <field name="name">pos.order.form.customer.reference</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="customer_reference"
+                       readonly="1"
+                       groups="!pos_order_note_limit.group_pos_manager_advanced"/>
+                <field name="customer_reference"
+                       groups="pos_order_note_limit.group_pos_manager_advanced"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Backend TREE/LIST view: read-only column for everyone -->
+    <record id="view_pos_order_tree_customer_reference" model="ir.ui.view">
+        <field name="name">pos.order.tree.customer.reference</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="customer_reference" optional="show" readonly="1"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

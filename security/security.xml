@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_pos_manager_advanced" model="res.groups">
+        <field name="name">POS Manager Advanced</field>
+        <field name="category_id" ref="base.module_category_point_of_sale"/>
+        <field name="implied_ids" eval="[(4, ref('point_of_sale.group_pos_manager'))]"/>
+        <field name="comment">
+            Members of this group are the only backend users allowed to
+            edit the Customer Reference field on a POS Order after the
+            order has been synchronized from the Point of Sale.
+        </field>
+    </record>
+</odoo>

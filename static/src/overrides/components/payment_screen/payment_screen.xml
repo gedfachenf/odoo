@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="pos_order_note_limit.PaymentScreenCustomerReference"
+       t-inherit="point_of_sale.PaymentScreen"
+       t-inherit-mode="extension">
+
+        <!-- Insert the field just above the payment method / validate buttons -->
+        <xpath expr="//div[hasclass('payment-buttons')]" position="before">
+            <div class="customer-reference-input mb-2 px-3">
+                <label class="fw-bolder d-block mb-1">Customer Reference *</label>
+                <input type="text"
+                       class="form-control"
+                       maxlength="30"
+                       placeholder="Required, max 30 characters"
+                       t-att-value="currentOrder.customer_reference"
+                       t-on-input="onCustomerReferenceChange"/>
+            </div>
+        </xpath>
+
+    </t>
+
+</templates>
