@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- QWeb PDF Report: Borrow Receipt -->
+    <record id="library_borrow_report" model="ir.actions.report">
+        <field name="name">Borrow Receipt</field>
+        <field name="model">library.borrow</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_borrow_receipt</field>
+        <field name="report_file">library_management.borrow_receipt</field>
+        <field name="binding_model_id" ref="model_library_borrow"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template -->
+    <template id="report_borrow_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Borrow Receipt</h2>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>Reference:</strong>
+                                <span t-field="doc.ref"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Status:</strong>
+                                <span t-field="doc.state"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <strong>Book:</strong>
+                                <span t-field="doc.book_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Member:</strong>
+                                <span t-field="doc.member_id.name"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <strong>Borrow Date:</strong>
+                                <span t-field="doc.borrow_date"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Due Date:</strong>
+                                <span t-field="doc.due_date"/>
+                            </div>
+                        </div>
+                        <div class="row mt-2"
+                             t-if="doc.return_date">
+                            <div class="col-6">
+                                <strong>Return Date:</strong>
+                                <span t-field="doc.return_date"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Fine:</strong>
+                                <span t-field="doc.fine_amount"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- QWeb PDF Report: Book Catalog -->
+    <record id="library_book_catalog_report" model="ir.actions.report">
+        <field name="name">Book Catalog</field>
+        <field name="model">library.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_book_catalog</field>
+        <field name="report_file">library_management.book_catalog</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_book_catalog">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Book Catalog</h2>
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Title</th>
+                                <th>ISBN</th>
+                                <th>Category</th>
+                                <th>Authors</th>
+                                <th>State</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="book">
+                                <tr>
+                                    <td><span t-field="book.ref"/></td>
+                                    <td><span t-field="book.name"/></td>
+                                    <td><span t-field="book.isbn"/></td>
+                                    <td><span t-field="book.category_id"/></td>
+                                    <td><span t-field="book.author_ids"/></td>
+                                    <td><span t-field="book.state"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========== Root Menu ========== -->
+    <menuitem id="library_menu_root"
+              name="Library"
+              sequence="40"
+              web_icon="library_management,static/description/icon.png"/>
+
+    <!-- ========== First Level Menus ========== -->
+    <menuitem id="library_menu_books"
+              name="Books"
+              parent="library_menu_root"
+              sequence="10"/>
+
+    <menuitem id="library_menu_members"
+              name="Members"
+              parent="library_menu_root"
+              sequence="20"/>
+
+    <menuitem id="library_menu_borrows"
+              name="Borrowing"
+              parent="library_menu_root"
+              sequence="30"/>
+
+    <menuitem id="library_menu_configuration"
+              name="Configuration"
+              parent="library_menu_root"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="library_menu_reporting"
+              name="Reporting"
+              parent="library_menu_root"
+              sequence="80"/>
+
+    <!-- ========== Book Submenus ========== -->
+    <menuitem id="library_menu_books_all"
+              name="All Books"
+              parent="library_menu_books"
+              action="library_book_action"
+              sequence="10"/>
+
+    <menuitem id="library_menu_books_categories"
+              name="Book Categories"
+              parent="library_menu_configuration"
+              action="library_book_category_action"
+              sequence="10"/>
+
+    <menuitem id="library_menu_books_tags"
+              name="Book Tags"
+              parent="library_menu_configuration"
+              action="library_book_tag_action"
+              sequence="20"/>
+
+    <!-- ========== Member Submenus ========== -->
+    <menuitem id="library_menu_members_all"
+              name="All Members"
+              parent="library_menu_members"
+              action="library_member_action"
+              sequence="10"/>
+
+    <!-- ========== Borrow Submenus ========== -->
+    <menuitem id="library_menu_borrows_all"
+              name="All Borrows"
+              parent="library_menu_borrows"
+              action="library_borrow_action"
+              sequence="10"/>
+
+    <menuitem id="library_menu_borrows_overdue"
+              name="Overdue Books"
+              parent="library_menu_borrows"
+              action="library_borrow_action_overdue"
+              sequence="20"/>
+
+    <!-- ========== Reporting ========== -->
+    <menuitem id="library_menu_report_books"
+              name="Books Report"
+              parent="library_menu_reporting"
+              action="library_book_report_action"
+              sequence="10"/>
+
+</odoo>

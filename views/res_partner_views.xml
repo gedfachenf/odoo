@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_view_form_inherit_library" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.library</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add Library checkboxes to the Misc group in the Contact form -->
+            <xpath expr="//group[@name='misc']" position="inside">
+                <field name="is_author"/>
+                <field name="is_publisher"/>
+                <field name="is_library_member"/>
+            </xpath>
+
+            <!-- Add a new Library tab before the Internal Notes tab -->
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page string="Library"
+                      invisible="not is_author and not is_publisher">
+                    <group>
+                        <group invisible="not is_author">
+                            <field name="authored_book_ids"/>
+                            <button name="action_view_authored_books"
+                                    type="object"
+                                    string="View Authored Books"
+                                    class="oe_link"/>
+                        </group>
+                        <group invisible="not is_publisher">
+                            <field name="published_book_ids"/>
+                            <button name="action_view_published_books"
+                                    type="object"
+                                    string="View Published Books"
+                                    class="oe_link"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+
+</odoo>

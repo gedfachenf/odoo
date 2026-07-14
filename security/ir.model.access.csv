@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_book_user,library.book.user,model_library_book,library_group_user,1,1,1,0
+access_library_book_manager,library.book.manager,model_library_book,library_group_manager,1,1,1,1
+access_library_book_category_user,library.book.category.user,model_library_book_category,library_group_user,1,0,0,0
+access_library_book_category_manager,library.book.category.manager,model_library_book_category,library_group_manager,1,1,1,1
+access_library_book_tag_user,library.book.tag.user,model_library_book_tag,library_group_user,1,0,0,0
+access_library_book_tag_manager,library.book.tag.manager,model_library_book_tag,library_group_manager,1,1,1,1
+access_library_book_rating_user,library.book.rating.user,model_library_book_rating,library_group_user,1,1,1,0
+access_library_book_rating_manager,library.book.rating.manager,model_library_book_rating,library_group_manager,1,1,1,1
+access_library_member_user,library.member.user,model_library_member,library_group_user,1,1,1,0
+access_library_member_manager,library.member.manager,model_library_member,library_group_manager,1,1,1,1
+access_library_borrow_user,library.borrow.user,model_library_borrow,library_group_user,1,1,1,0
+access_library_borrow_manager,library.borrow.manager,model_library_borrow,library_group_manager,1,1,1,1

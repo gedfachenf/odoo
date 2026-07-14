@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========== Borrow Actions ========== -->
+    <record id="library_borrow_action" model="ir.actions.act_window">
+        <field name="name">Borrow Records</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form,calendar,pivot,graph</field>
+        <field name="context">{'search_default_borrowed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No borrow records found
+            </p>
+        </field>
+    </record>
+
+    <record id="library_borrow_action_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Books</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'overdue')]</field>
+    </record>
+
+    <!-- ========== Borrow List View ========== -->
+    <record id="library_borrow_view_list" model="ir.ui.view">
+        <field name="name">library.borrow.list</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <list string="Borrow Records"
+                  decoration-danger="state == 'overdue'"
+                  decoration-warning="state == 'borrowed'"
+                  decoration-success="state == 'returned'">
+                <field name="ref"/>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <field name="borrow_date"/>
+                <field name="due_date"/>
+                <field name="return_date"/>
+                <field name="actual_return_date" optional="hidden"/>
+                <field name="days_overdue" optional="hidden"/>
+                <field name="fine_amount" optional="hidden"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-success="state == 'returned'"
+                       decoration-warning="state == 'borrowed'"
+                       decoration-danger="state == 'overdue'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ========== Borrow Form View ========== -->
+    <record id="library_borrow_view_form" model="ir.ui.view">
+        <field name="name">library.borrow.form</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <form string="Borrow Record">
+                <header>
+                    <button name="action_return_book"
+                            type="object"
+                            string="Return Book"
+                            invisible="state != 'borrowed'"
+                            class="oe_highlight"/>
+                    <button name="action_mark_overdue"
+                            type="object"
+                            string="Mark Overdue"
+                            invisible="state != 'borrowed'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="borrowed,returned"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Book Information">
+                            <!-- ✅ Odoo 19: Handled state dynamic logic using view-level readonly rule -->
+                            <field name="book_id"
+                                   domain="[('state', '=', 'available')]"
+                                   readonly="state == 'returned'"/>
+                            <field name="ref"/>
+                        </group>
+                        <group string="Member Information">
+                            <!-- ✅ Odoo 19: Handled state dynamic logic using view-level readonly rule -->
+                            <field name="member_id"
+                                   domain="[('state', '=', 'active')]"
+                                   readonly="state == 'returned'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Dates">
+                            <!-- ✅ Odoo 19: Handled state dynamic logic using view-level readonly rules -->
+                            <field name="borrow_date" readonly="state == 'returned'"/>
+                            <field name="due_date" readonly="state == 'returned'"/>
+                            <field name="return_date"
+                                   invisible="state != 'returned'"/>
+                            <field name="actual_return_date"
+                                   invisible="state != 'returned'"/>
+                        </group>
+                        <group string="Overdue Info"
+                               invisible="days_overdue &lt;= 0">
+                            <field name="days_overdue"/>
+                            <field name="fine_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Additional notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== Borrow Search View ========== -->
+    <record id="library_borrow_view_search" model="ir.ui.view">
+        <field name="name">library.borrow.search</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <search string="Search Borrows">
+                <field name="ref"/>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <separator/>
+                <filter name="borrowed"
+                        string="Currently Borrowed"
+                        domain="[('state', '=', 'borrowed')]"/>
+                <filter name="returned"
+                        string="Returned"
+                        domain="[('state', '=', 'returned')]"/>
+                <filter name="overdue"
+                        string="Overdue"
+                        domain="[('state', '=', 'overdue')]"/>
+                <separator/>
+                <filter name="filter_my_borrows"
+                        string="My Borrows"
+                        domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_by_member"
+                        string="Member"
+                        context="{'group_by': 'member_id'}"/>
+                <filter name="filter_by_book"
+                        string="Book"
+                        context="{'group_by': 'book_id'}"/>
+                <filter name="filter_by_month"
+                        string="Borrow Month"
+                        context="{'group_by': 'borrow_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========== Borrow Calendar View ========== -->
+    <record id="library_borrow_view_calendar" model="ir.ui.view">
+        <field name="name">library.borrow.calendar</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <calendar string="Borrow Calendar"
+                      date_start="borrow_date"
+                      date_stop="due_date"
+                      color="member_id">
+                <field name="book_id"/>
+                <field name="member_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- ========== Borrow Pivot View ========== -->
+    <record id="library_borrow_view_pivot" model="ir.ui.view">
+        <field name="name">library.borrow.pivot</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <pivot string="Borrow Analysis">
+                <field name="member_id" type="row"/>
+                <field name="book_id" type="col"/>
+                <field name="fine_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ========== Borrow Graph View ========== -->
+    <record id="library_borrow_view_graph" model="ir.ui.view">
+        <field name="name">library.borrow.graph</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <graph string="Borrow Statistics" type="bar">
+                <field name="borrow_date" type="row" interval="month"/>
+                <field name="fine_amount" type="measure"/>
+            </graph>
+        </field>
+    </record> 
+
+</odoo>

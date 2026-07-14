@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="library_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Library Dashboard</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem id="library_menu_dashboard"
+              name="Dashboard"
+              parent="library_menu_root"
+              action="library_dashboard_action"
+              sequence="1"/>
+
+</odoo>

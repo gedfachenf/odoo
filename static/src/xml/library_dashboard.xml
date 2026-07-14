@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="library_management.Dashboard">
+        <div class="library_dashboard">
+            <!-- Summary Cards -->
+            <div class="row mt-4">
+                <div class="col-3">
+                    <div class="card text-center o_dashboard_card"
+                         t-on-click="openBooks">
+                        <div class="card-body">
+                            <h1><t t-out="state.totalBooks"/></h1>
+                            <h5>Total Books</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card text-center bg-success text-white o_dashboard_card">
+                        <div class="card-body">
+                            <h1><t t-out="state.availableBooks"/></h1>
+                            <h5>Available</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card text-center bg-warning text-white o_dashboard_card"
+                         t-on-click="openBorrows">
+                        <div class="card-body">
+                            <h1><t t-out="state.borrowedBooks"/></h1>
+                            <h5>Borrowed</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="card text-center bg-danger text-white o_dashboard_card"
+                         t-on-click="openOverdue">
+                        <div class="card-body">
+                            <h1><t t-out="state.overdueBooks"/></h1>
+                            <h5>Overdue</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Borrows Table -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Recent Borrows</h4>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Book</th>
+                                        <th>Member</th>
+                                        <th>Borrow Date</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.recentBorrows" t-as="borrow" t-key="borrow.id">
+                                        <tr>
+                                            <td><t t-out="borrow.ref"/></td>
+                                            <td><t t-out="borrow.book_id[1]"/></td>
+                                            <td><t t-out="borrow.member_id[1]"/></td>
+                                            <td><t t-out="borrow.borrow_date"/></td>
+                                            <td><t t-out="borrow.due_date"/></td>
+                                            <td><t t-out="borrow.state"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

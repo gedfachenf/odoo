@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="library_return_wizard_view_form" model="ir.ui.view">
+        <field name="name">library.return.wizard.form</field>
+        <field name="model">library.return.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Return Book">
+                <group>
+                    <group string="Book Information">
+                        <field name="book_id"/>
+                        <field name="member_id"/>
+                        <field name="borrow_date"/>
+                        <field name="due_date"/>
+                    </group>
+                    <group string="Return Details">
+                        <field name="return_date"/>
+                        <field name="days_overdue"/>
+                        <field name="fine_amount"/>
+                        <field name="damaged"/>
+                    </group>
+                </group>
+                <group string="Notes" invisible="not damaged">
+                    <field name="notes"
+                           placeholder="Describe the damage..."
+                           invisible="not damaged"/>
+                </group>
+                <footer>
+                    <button name="action_return_book"
+                            type="object"
+                            string="Return Book"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
